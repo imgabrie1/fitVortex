@@ -4,7 +4,6 @@ import { MuscleGroup } from "../enum/muscleGroup.enum";
 
 const workoutExerciseSchema = z.object({
   exerciseId: z.string().uuid("ID de exercício inválido"),
-  notes: z.string().max(255).optional(),
   targetSets: z
     .number()
     .int()

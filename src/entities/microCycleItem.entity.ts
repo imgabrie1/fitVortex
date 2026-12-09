@@ -9,6 +9,7 @@ import {
 import { MicroCycle } from "./microCycle.entity";
 import { Workout } from "./workout.entity";
 import { Set } from "./set.entity";
+import { ExerciseNote } from "./exerciseNote.entity";
 
 @Entity()
 export class MicroCycleItem {
@@ -28,6 +29,24 @@ export class MicroCycleItem {
 
   @OneToMany(() => Set, (set: Set) => set.microCycleItem)
   sets: Set[];
+
+  @OneToMany(() => ExerciseNote, (note: ExerciseNote) => note.microCycleItem, {
+    cascade: true,
+  })
+  exerciseNotes: ExerciseNote[];
+
+  notesMap?: Record<string, string>;
+
+  previousNotesMap?: Record<
+    string,
+    {
+      microCycleId: string;
+      microCycleName: string;
+      workoutName: string;
+      notes: string;
+      createdAt: string;
+    }[]
+  >;
 
   @Column({ type: "int" })
   position: number;

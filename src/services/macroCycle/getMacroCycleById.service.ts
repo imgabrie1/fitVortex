@@ -1,6 +1,7 @@
 import { AppDataSource } from "../../data-source";
 import { MacroCycle } from "../../entities/macroCycle.entity";
 import { AppError } from "../../errors";
+import { attachNotesToMicroCycleItems } from "../microCycle/_shared/exerciseNotes.helper";
 
 export const getMacroCycleByIDService = async (
   macroCycleID: string,
@@ -31,6 +32,14 @@ export const getMacroCycleByIDService = async (
 
   if (macroCycle.user.id !== userID) {
     throw new AppError("Não autorizado", 403);
+  }
+
+  if (macroCycle.microCycles?.length) {
+    await Promise.all(
+      macroCycle.microCycles.map((mc) =>
+        attachNotesToMicroCycleItems(mc.cycleItems || [], mc, userID, false)
+      )
+    );
   }
 
   return macroCycle;

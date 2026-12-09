@@ -8,6 +8,7 @@ import {
   patchMicroCycleController,
   reorderWorkoutsController,
   modifyWorkoutInMicroCycleController,
+  upsertExerciseNoteController,
 } from "../controllers/microCycle.controller";
 import { skipWorkoutController } from "../controllers/skipWorkout.controller";
 import ensureDataIsValidMiddleware from "../middlewares/ensureDataIsValid.middleware";
@@ -16,6 +17,7 @@ import {
   createMicroCycleSchema,
   patchMicroCycleSchema,
   reorderWorkoutsSchema,
+  upsertExerciseNoteSchema,
 } from "../schemas/microCycle.schema";
 import { recordWorkoutSchema } from "../schemas/set.schema";
 import {
@@ -69,6 +71,13 @@ microCycleRoutes.patch(
   "/:microCycleID/workouts/:workoutID/modify",
   ensureUserIsAuthenticatedMiddleware,
   modifyWorkoutInMicroCycleController
+);
+
+microCycleRoutes.patch(
+  "/:microCycleID/workouts/:workoutID/notes",
+  ensureUserIsAuthenticatedMiddleware,
+  ensureDataIsValidMiddleware(upsertExerciseNoteSchema),
+  upsertExerciseNoteController
 );
 
 microCycleRoutes.patch(
