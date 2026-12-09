@@ -11,7 +11,6 @@ interface IReplaceExercisePayload {
   newExerciseId: string;
   targetSets: number;
   is_unilateral?: boolean;
-  notes?: string | null;
 }
 
 export const replaceExerciseInWorkoutService = async (
@@ -91,8 +90,6 @@ export const replaceExerciseInWorkoutService = async (
   targetWe.targetSets = payload.targetSets;
   targetWe.is_unilateral =
     payload.is_unilateral ?? newExercise.default_unilateral ?? false;
-  targetWe.notes =
-    payload.notes !== undefined ? (payload.notes ?? null) : targetWe.notes;
 
   await workoutExerciseRepo.save(targetWe);
 

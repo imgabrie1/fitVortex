@@ -36,7 +36,6 @@ const patchWorkoutService = async (
       exerciseId: string;
       targetSets: number;
       is_unilateral?: boolean;
-      notes?: string;
     }[];
 
     const currentMaxPosition =
@@ -47,7 +46,7 @@ const patchWorkoutService = async (
     let nextPosition = currentMaxPosition + 1;
 
     for (const incoming of exercisesPayload) {
-      const { exerciseId, targetSets, is_unilateral, notes } = incoming;
+      const { exerciseId, targetSets, is_unilateral } = incoming;
 
       const existingWorkoutExercise = workout.workoutExercises.find(
         (we) => String(we.exercise.id) === String(exerciseId)
@@ -66,10 +65,6 @@ const patchWorkoutService = async (
         existingWorkoutExercise.is_unilateral =
           is_unilateral ?? exercise.default_unilateral ?? false;
 
-        if (notes !== undefined) {
-          existingWorkoutExercise.notes = notes;
-        }
-
         await workoutExerciseRepo.save(existingWorkoutExercise);
       } else {
         const newWorkoutExercise = workoutExerciseRepo.create({
@@ -78,7 +73,6 @@ const patchWorkoutService = async (
           position: nextPosition++,
           workout,
           exercise,
-          notes: notes ?? null,
         });
 
         await workoutExerciseRepo.save(newWorkoutExercise);
