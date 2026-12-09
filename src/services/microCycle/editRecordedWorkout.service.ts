@@ -11,6 +11,10 @@ import {
 } from "../../enum/muscleGroup.enum";
 import { MicroCycleVolume } from "../../entities/microCycleVolume.entity";
 import { Side } from "../../enum/side.enum";
+import {
+  buildNotesMapForMicroCycleItem,
+  upsertSingleExerciseNote,
+} from "./_shared/exerciseNotes.helper";
 import { Workout } from "../../entities/workout.entity";
 
 export const editRecordedWorkoutService = async (
@@ -168,6 +172,14 @@ export const editRecordedWorkoutService = async (
 
       await setRepo.save(setsToCreate);
 
+      if (exerciseData.notes !== undefined && exerciseData.notes !== null) {
+        await upsertSingleExerciseNote(
+          microCycleItem,
+          exercise.id,
+          exerciseData.notes
+        );
+      }
+
       if (exercise.primaryMuscle) {
         setsByPrimaryMuscle[exercise.primaryMuscle] =
           (setsByPrimaryMuscle[exercise.primaryMuscle] || 0) +
@@ -254,6 +266,9 @@ export const editRecordedWorkoutService = async (
   });
 
   finalMicroCycleItem.workout = finalWorkout!;
+  finalMicroCycleItem.notesMap = await buildNotesMapForMicroCycleItem(
+    microCycleItem.id
+  );
 
   return finalMicroCycleItem;
 };

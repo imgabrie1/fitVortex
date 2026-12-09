@@ -17,7 +17,6 @@ export type WorkoutModifyOperation =
       newExerciseId: string;
       targetSets: number;
       is_unilateral?: boolean;
-      notes?: string | null;
     }
   | { type: "REORDER"; orderedExerciseIds: string[] }
   | {
@@ -25,7 +24,6 @@ export type WorkoutModifyOperation =
       exerciseId: string;
       targetSets: number;
       is_unilateral?: boolean;
-      notes?: string | null;
     };
 
 export interface IModifyWorkoutInMicroCycle {
@@ -89,7 +87,6 @@ export const modifyWorkoutInMicroCycleService = async (
     exercise: Exercise;
     targetSets: number;
     is_unilateral: boolean;
-    notes: string | null;
     position: number;
   }[] = [];
 
@@ -102,7 +99,6 @@ export const modifyWorkoutInMicroCycleService = async (
         exercise: we.exercise,
         targetSets: we.targetSets,
         is_unilateral: we.is_unilateral,
-        notes: we.notes,
         position: idx,
       }));
   } else if (operation.type === "REPLACE") {
@@ -121,7 +117,6 @@ export const modifyWorkoutInMicroCycleService = async (
           targetSets: operation.targetSets,
           is_unilateral:
             operation.is_unilateral ?? newEx.default_unilateral ?? false,
-          notes: operation.notes !== undefined ? operation.notes : we.notes,
           position: idx,
         };
       }
@@ -129,7 +124,6 @@ export const modifyWorkoutInMicroCycleService = async (
         exercise: we.exercise,
         targetSets: we.targetSets,
         is_unilateral: we.is_unilateral,
-        notes: we.notes,
         position: idx,
       };
     });
@@ -142,7 +136,6 @@ export const modifyWorkoutInMicroCycleService = async (
           exercise: found.exercise,
           targetSets: found.targetSets,
           is_unilateral: found.is_unilateral,
-          notes: found.notes,
           position: i,
         });
       }
@@ -157,7 +150,6 @@ export const modifyWorkoutInMicroCycleService = async (
       exercise: we.exercise,
       targetSets: we.targetSets,
       is_unilateral: we.is_unilateral,
-      notes: we.notes,
       position: idx,
     }));
 
@@ -166,7 +158,6 @@ export const modifyWorkoutInMicroCycleService = async (
       targetSets: operation.targetSets,
       is_unilateral:
         operation.is_unilateral ?? newEx.default_unilateral ?? false,
-      notes: operation.notes ?? null,
       position: updatedList.length,
     });
   } else {
@@ -253,7 +244,6 @@ export const modifyWorkoutInMicroCycleService = async (
         exercise: item.exercise,
         targetSets: item.targetSets,
         is_unilateral: item.is_unilateral,
-        notes: item.notes,
         position: item.position,
       });
       await workoutExerciseRepo.save(newWe);
@@ -274,7 +264,6 @@ export const modifyWorkoutInMicroCycleService = async (
         exercise: item.exercise,
         targetSets: item.targetSets,
         is_unilateral: item.is_unilateral,
-        notes: item.notes,
         position: item.position,
       });
       await workoutExerciseRepo.save(newWe);

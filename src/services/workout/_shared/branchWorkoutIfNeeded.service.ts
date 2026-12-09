@@ -161,7 +161,6 @@ export const branchWorkoutIfNeeded = async (
       exercise: we.exercise,
       targetSets: we.targetSets,
       is_unilateral: we.is_unilateral,
-      notes: we.notes,
       position: we.position,
     });
     await workoutExerciseRepo.save(newWe);

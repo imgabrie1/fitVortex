@@ -14,6 +14,10 @@ import { Workout } from "../../entities/workout.entity";
 import { MicroCycleVolume } from "../../entities/microCycleVolume.entity";
 import { Side } from "../../enum/side.enum";
 import { WorkoutExercise } from "../../entities/workoutExercise.entity";
+import {
+  buildNotesMapForMicroCycleItem,
+  upsertSingleExerciseNote,
+} from "./_shared/exerciseNotes.helper";
 
 export const recordWorkoutService = async (
   microCycleID: string,
@@ -95,17 +99,17 @@ export const recordWorkoutService = async (
         },
       });
 
+      if (exerciseData.notes !== undefined && exerciseData.notes !== null) {
+        await upsertSingleExerciseNote(
+          microCycleItem,
+          exercise.id,
+          exerciseData.notes
+        );
+      }
+
       if (workoutExercise) {
-        let needsSave = false;
-        if (exerciseData.notes !== undefined && exerciseData.notes !== null) {
-          workoutExercise.notes = exerciseData.notes;
-          needsSave = true;
-        }
         if (exerciseData.is_unilateral !== undefined) {
           workoutExercise.is_unilateral = exerciseData.is_unilateral;
-          needsSave = true;
-        }
-        if (needsSave) {
           await workoutExerciseRepo.save(workoutExercise);
         }
         isUnilateralForVolume = workoutExercise.is_unilateral;
@@ -219,6 +223,9 @@ export const recordWorkoutService = async (
   });
 
   finalMicroCycleItem.workout = finalWorkout!;
+  finalMicroCycleItem.notesMap = await buildNotesMapForMicroCycleItem(
+    microCycleItem.id
+  );
 
   return finalMicroCycleItem;
 };

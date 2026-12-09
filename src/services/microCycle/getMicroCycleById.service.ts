@@ -1,6 +1,7 @@
 import { AppDataSource } from "../../data-source";
 import { MicroCycle } from "../../entities/microCycle.entity";
 import { AppError } from "../../errors";
+import { attachNotesToMicroCycleItems } from "./_shared/exerciseNotes.helper";
 
 export const getMicroCycleByIDService = async (
   microCycleID: string,
@@ -36,6 +37,13 @@ export const getMicroCycleByIDService = async (
   if (microCycle.user.id !== userID) {
     throw new AppError("Não autorizado", 403);
   }
+
+  await attachNotesToMicroCycleItems(
+    microCycle.cycleItems || [],
+    microCycle,
+    userID,
+    true
+  );
 
   return microCycle;
 };

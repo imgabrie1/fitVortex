@@ -2,6 +2,7 @@ import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { MuscleGroup } from "../enum/muscleGroup.enum";
 import { Set } from "./set.entity";
 import { WorkoutExercise } from "./workoutExercise.entity";
+import { ExerciseNote } from "./exerciseNote.entity";
 
 export enum ResistanceType {
   BODYWEIGHT = "Peso corporal",
@@ -41,6 +42,9 @@ export class Exercise {
 
     @OneToMany(() => Set, (set) => set.exercise)
     sets: Set[];
+
+    @OneToMany(() => ExerciseNote, (note) => note.exercise)
+    exerciseNotes: ExerciseNote[];
 
     @Column({ default: false })
     default_unilateral: boolean;

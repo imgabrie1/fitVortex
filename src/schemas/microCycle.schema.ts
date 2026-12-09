@@ -31,3 +31,8 @@ export const returnMicroCycleNoRelationsSchema = returnMicroCycleSchema
 export const reorderWorkoutsSchema = z.object({
   orderedIds: z.array(z.string().uuid()),
 });
+
+export const upsertExerciseNoteSchema = z.object({
+  exerciseId: z.string().uuid(),
+  notes: z.string().nullable(),
+});
